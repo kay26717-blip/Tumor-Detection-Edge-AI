@@ -1,0 +1,26 @@
+
+Tumor Detection Model - Training Summary
+=========================================
+
+Dataset: BUSI (Breast Ultrasound Images)
+- Normal images: 266
+- Tumor images: 1312
+- Total: 1578 images
+
+Architecture: MobileNetV2
+Input Size: 96x96x3 (RGB)
+Output: Binary (0=normal, 1=tumor)
+
+Training Results:
+- Final Validation Accuracy: 96.19%
+- Final Validation Loss: 0.1635
+- Model Size (quantized): 2809.5 KB
+- Quantization: INT8 (uint8 input/output)
+
+Model files:
+- tumor_model_quantized.tflite (for ESP32 deployment)
+
+Next steps:
+1. Download the .tflite file
+2. Convert to C array using: xxd -i tumor_model_quantized.tflite > model_data.cc
+3. Deploy to ESP32 using Arduino IDE
